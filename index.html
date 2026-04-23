@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Guia Jovem</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8">
+  <title>Guia Jovem</title>
+
+  <style>
+    body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+}
+
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #cbd5f5;
+    }
+
+    h2 {
+      margin: 30px 20px 10px;
+    }
+    .menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+}
+
+.menu a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: #38bdf8;
+}
+
+body.light {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+body.light .card {
+  background: white;
+  color: black;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+   .card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .content {
+      display: none;
+      margin-top: 10px;
+      color: #cbd5f5;
+      line-height: 1.6;
+      animation: fade 0.3s ease;
+    }
+
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #94a3b8;
+    }
+
+button {
+  background: linear-gradient(45deg, #38bdf8, #6366f1);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+ button:hover {
+  background: #0ea5e9;
+}
+
+/* CORES POR TEMA */
+.saude {
+  border-left: 4px solid #38bdf8;
+}
+
+.social {
+  border-left: 4px solid #a78bfa;
+}
+
+.social {
+  border-left: 4px solid #a78bfa;
+
+  h2 {
+  margin: 40px 20px 10px;
+  font-size: 28px;
+  border-left: 4px solid #38bdf8;
+  padding-left: 10px;
+}
+
+
+body.light {
+  background: #f1f5f9;
+  color: #000000; /* cor principal (preto suave) */
+}
+
+/* CARDS */
+body.light .card {
+  background: white;
+  color: #101111;
+}
+
+/* PARÁGRAFOS */
+body.light p {
+  color: #0b0c0c; /* mais escuro que cinza */
+}
+
+/* TÍTULOS */
+body.light h1,
+body.light h2,
+body.light h3 {
+  color: #030303; /* quase preto */
+}
+
+/* MENU */
+body.light .menu {
+  background: rgba(255,255,255,0.7);
+}
+
+/* LINKS */
+body.light a {
+  color: #000000;
+}
+
+body.light .content {
+  color: #050505; /* texto mais escuro */
+}
+
+body.light header p {
+  color: #000000; /* subtítulo mais visível */
+}
+body.light .content {
+  color: #0f0f0f; /* texto mais escuro */
+}
+
+body.light header p {
+  color: #111111; /* subtítulo mais visível */
+}
+
+  </style>
+</head>
+
+<body>
+
+  <button onclick="toggleTheme()">🌙</button>
+
+<header>
+  <h1>Guia Jovem</h1>
+  <p>Informação segura para quem está começando a vida</p>
+
+  
+</header>
+
+<h2>Saúde e Proteção</h2>
+
+<div class="container">
+
+  <div class="card" onclick="toggle(this)">
+    <h3>Gravidez</h3>
+    <div class="content">
+   Quando for fazer +18 não esqueça de usar Camisinha, a prevenção mais prática,
+        DIU, e em casos de acidentes ou medo, use pílulla (lembre-se, use no máximo
+        duas vezes ao ano, não exagere, é uma prevenção, não remédio e também uma bomba 
+        de hormônois que trás efeito colateral ao corpo feminino, para evitar a Gravidez
+        usem camisinha jovens.) Tudo começa com "uma vez não tem problema".
+    </div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    <h3>ISTs</h3>
+    <div class="content">
+     Assim como a gravidez, a ISTs podem ocorrer também, doenças transmitidas
+        através do ato sexual, o uso da camisinha não é apenas para evitar possíveis
+        gravidez, e sim também, doenças, como por exemplo: AIDS, HIV, Candidíase, etc..
+        Busquem sempre se protejer ao máximo, quando forem fazer o ato pela porta de trás,
+        higienização sempre, proteção e cuidado, ISTs é grave, e pode ser transmitido quando 
+        você menos espera.
+    </div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    <h3>Primeira vez</h3>
+    <div class="content">
+     Assim como a gravidez, a ISTs podem ocorrer também, doenças transmitidas
+        através do ato sexual, o uso da camisinha não é apenas para evitar possíveis
+        gravidez, e sim também, doenças, como por exemplo: AIDS, HIV, Candidíase, etc..
+        Busquem sempre se protejer ao máximo, quando forem fazer o ato pela porta de trás,
+        higienização sempre, proteção e cuidado, ISTs é grave, e pode ser transmitido quando 
+        você menos espera.
+    </div>
+  </div>
+
+</div>
+
+<h2>Vida Social</h2>
+
+<div class="container">
+
+  <div class="card" onclick="toggle(this)">
+    <h3>Autoestima</h3>
+    <div class="content">
+   Agora deixa eu te fazer uma pergunta, quem é você? qual sua ideologia?
+        oque você gosta? oque você faz? você tem alta estima?
+        você se sente bem ao ponto de chegar alguem pra conversar tranquilo(a)?
+        pois bem... não se cobre em questão a isso, aja como você mesmo, não se compare
+        com oque você ve nas redes socias ou no dia a dia, seja você com a sua pessoa, personalidade
+        rosto e corpo, busque entender quem de fato é você, tenha seus gostos, sinta-se seguro com você mesmo
+        seja feliz, "mas não posso chegar em ninguem, sinto que não consigo"
+        - porque não consegue? 
+        porque a pessoa é muito linda? Lembre-se a pessoa vai te amar pelo que você é, 
+        conhecimento, lábia, desenrolo, etc... Chegue nela, se der errado oque você tem a perder?
+        Nada, a vida continua, masssssss...
+        E se der certo? Em? Haha, pois vá meu jovem, minha jovem, mas lembre-se
+        chega "namoral".
+    </div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    <h3>Bolha</h3>
+    <div class="content">
+      Sua bolha, sua zona de conforto, quem sabe sobre você? Quem sabe oque você quer ter?
+        quem sabe sobre oque você faz? Lembre-se tome cuidado com quem você escolhe pra contar da vida
+        pra inlcuir na sua "bolha", no seu ambiente de conforto, nem todos querem ver você feliz 
+        com alguma conquista nova, seja seletivo na sua bolha e escolha bem as pessoas.
+    </div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    <h3>Pressão social</h3>
+    <div class="content">
+     Chegamos em um assunto muito importante, principalmente para os jovens, que esta 
+        começando a vida agora, com seus 17, 18 anos, você se cobra muito né? Imagino, Lembre-se
+        não se cobre muito, mantém a calma e decida oque você quer, você é novo, tem muito tempo
+        pra tomar uma decisão, tem pessoas que descobrem da vida depois de anos, 30, 40, 50...
+        viva, mas viva de forma consciente, pense naquilo que você quer ser e fazer e corra atrás, 
+        com a mente livre, sem estar se cobrando diariamente, jamais se compare com os outros e com 
+        oque eles tem, vidas diferentes, realidades diferentes, seja feliz do seu jeito, não se culpe
+        a vida é um aprendizado, busque agradar somente a Deus e seus pais.
+
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Guia Jovem - Informação é proteção
+</footer>
+
+<script>
+function toggle(card) {
+  const content = card.querySelector(".content");
+
+  // fecha todos
+  document.querySelectorAll(".content").forEach(c => {
+    if (c !== content) c.style.display = "none";
+  });
+
+  // abre o clicado
+  if (content.style.display === "block") {
+    content.style.display = "none";
+  } else {
+    content.style.display = "block";
+  }
+}
+</script>
+
+</body>
+</html>
+
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
+</script>
+
+
+
+
+
