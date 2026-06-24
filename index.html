@@ -76,16 +76,43 @@ html {
       padding: 20px;
     }
 
-   .card {
-  background: rgba(255, 255, 255, 0.05);
+.card {
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 20px;
   padding: 20px;
   cursor: pointer;
   transition: all 0.3s ease;
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(15px);
   border: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
 }
 
+/* brilho ao passar o mouse */
+.card::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(31, 247, 77, 0.2), transparent);
+  top: 0;
+  left: -100%;
+  transition: 0.5s;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(6, 177, 250, 0.3);
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(56,189,248,0.3);
+}
 
     .card:hover {
       transform: translateY(-8px) scale(1.02);
@@ -95,6 +122,16 @@ html {
     .card h3 {
       margin-bottom: 10px;
     }
+
+    h2::before {
+  content: " ";
+  display: inline-block;
+  width: 6px;
+  height: 20px;
+  background: #38bdf8;
+  margin-right: 10px;
+  border-radius: 5px;
+}
 
     .content {
       display: none;
@@ -116,14 +153,26 @@ html {
     }
 
 button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
   background: linear-gradient(45deg, #38bdf8, #6366f1);
   border: none;
-  padding: 12px 25px;
-  border-radius: 12px;
+  padding: 10px 15px;
+  border-radius: 50%;
   cursor: pointer;
-  font-weight: bold;
   color: white;
+  font-size: 18px;
   transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #38bdf8;
+}
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(56,189,248,0.5);
 }
 
 button:hover {
@@ -145,7 +194,7 @@ button:hover {
 .social {
   border-left: 4px solid #a78bfa;
 
-  h2 {
+{
   margin: 40px 20px 10px;
   font-size: 28px;
   border-left: 4px solid #38bdf8;
@@ -200,6 +249,12 @@ body.light .content {
 body.light header p {
   color: #111111; /* subtítulo mais visível */
 }
+
+.card:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 20px #38bdf8;
+}
+
 
   </style>
 </head>
@@ -256,6 +311,46 @@ body.light header p {
 
 </div>
 
+<h2 id="ists">Tipos de ISTs</h2>
+
+<div class="container">
+
+  <div class="card saude" onclick="toggle(this)">
+    <h3>HIV / AIDS</h3>
+    <div class="content">
+      O HIV ataca o sistema imunológico. Sem tratamento pode evoluir para AIDS.
+      É transmitido principalmente por relação sexual sem proteção.
+      Hoje existe tratamento que permite viver normalmente.
+    </div>
+  </div>
+
+  <div class="card saude" onclick="toggle(this)">
+    <h3>Sífilis</h3>
+    <div class="content">
+      Infecção bacteriana que pode causar feridas e manchas no corpo.
+      Se não tratada, pode trazer complicações graves.
+      Tem cura com tratamento adequado.
+    </div>
+  </div>
+
+  <div class="card saude" onclick="toggle(this)">
+    <h3>Gonorreia</h3>
+    <div class="content">
+      Pode causar dor ao urinar e secreções.
+      É tratável com antibióticos, mas precisa de diagnóstico.
+    </div>
+  </div>
+
+  <div class="card saude" onclick="toggle(this)">
+    <h3>HPV</h3>
+    <div class="content">
+      Vírus muito comum que pode causar verrugas genitais.
+      Alguns tipos estão ligados ao câncer.
+      Existe vacina para prevenção.
+    </div>
+  </div>
+
+</div>
 <h2>Vida Social</h2>
 
 <div class="container">
@@ -314,29 +409,32 @@ body.light header p {
 function toggle(card) {
   const content = card.querySelector(".content");
 
-  // fecha todos
   document.querySelectorAll(".content").forEach(c => {
     if (c !== content) c.style.display = "none";
   });
 
-  // abre o clicado
   if (content.style.display === "block") {
     content.style.display = "none";
   } else {
     content.style.display = "block";
   }
 }
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
+
 </script>
 
 </body>
 </html>
 
 
-<script>
-function toggleTheme() {
-  document.body.classList.toggle("light");
-}
-</script>
+
 
 
 
